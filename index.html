@@ -3,149 +3,370 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Rod Malehmir, PhD</title>
-  <meta name="description" content="Rod Malehmir, PhD. Chief technology officer and AI practitioner: digital-twin and enterprise AI platforms, applied machine learning, products and publications." />
+  <title>Rod Malehmir, PhD | AI for the physical world</title>
+  <meta name="description" content="Physicist turned AI builder. Digital-twin and enterprise AI platforms, on-device products, open-source tools and research on infrastructure and the ground beneath it." />
+  <meta name="author" content="Rod Malehmir" />
+  <link rel="canonical" href="https://roniksa.github.io/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rod Malehmir" />
+  <meta property="og:url" content="https://roniksa.github.io/" />
+  <meta property="og:title" content="Rod Malehmir, PhD | AI for the physical world" />
+  <meta property="og:description" content="Physicist turned AI builder. Digital-twin and enterprise AI platforms, on-device products, open-source tools and research on infrastructure and the ground beneath it." />
+  <meta property="og:image" content="https://roniksa.github.io/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AI for the physical world. Rod Malehmir, PhD. Physicist. Builder." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rod Malehmir, PhD | AI for the physical world" />
+  <meta name="twitter:description" content="Physicist turned AI builder. Digital-twin and enterprise AI platforms, on-device products, open-source tools and research on infrastructure and the ground beneath it." />
+  <meta name="twitter:image" content="https://roniksa.github.io/og.png" />
+  <meta name="twitter:image:alt" content="AI for the physical world. Rod Malehmir, PhD. Physicist. Builder." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Rod Malehmir","honorificSuffix":"PhD","url":"https://roniksa.github.io/","image":"https://roniksa.github.io/og.png","jobTitle":"Chief Technology Officer","worksFor":{"@type":"Organization","name":"Michael Baker International"},"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Alberta"},"address":{"@type":"PostalAddress","addressLocality":"Vancouver","addressRegion":"BC","addressCountry":"CA"},"sameAs":["https://www.linkedin.com/in/rodmalehmir","https://github.com/roniksa"]}</script>
+  <meta name="theme-color" content="#000000" />
+  <script>document.documentElement.className="js"</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Big+Shoulders+Display:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      color-scheme: light dark;
-      --page: #ffffff;
-      --ink: #1a1a1a;
-      --ink-2: #4a4a47;
-      --muted: #6f6e69;
-      --line: #e6e5e0;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --page: #111110; --ink: #ecebe7; --ink-2: #c2c1bb; --muted: #94938d; --line: #2a2a28; }
+      color-scheme: dark;
+      --bg: #000;
+      --ink: #eceae5;
+      --ink-2: #b9b7b0;
+      --muted: #84827c;
+      --line: #2a2926;
+      --accent: #ffb400;
+      --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+      --body: Archivo, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    a { color: inherit; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
-    a:hover { text-decoration-color: currentColor; }
-    main { max-width: 680px; margin: 0 auto; padding: 64px 22px 48px; }
-    h1 { font-size: 28px; line-height: 1.25; margin: 0 0 4px; font-weight: 600; }
-    .role { color: var(--ink-2); margin: 0 0 14px; }
-    nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; }
-    section { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 22px; }
-    h2 { font-size: 15px; font-weight: 600; color: var(--muted); margin: 0 0 16px; }
-    h3 { font-size: 16px; font-weight: 600; margin: 0; }
-    p { margin: 0 0 12px; }
-    .item { margin-bottom: 22px; }
-    .item:last-child, section p:last-child { margin-bottom: 0; }
-    .item p { color: var(--ink-2); margin: 2px 0 0; }
-    .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; align-items: baseline; }
-    .when { color: var(--muted); font-size: 14px; }
-    ul { list-style: none; margin: 0; padding: 0; }
-    li { margin-bottom: 10px; color: var(--ink-2); }
-    li:last-child { margin-bottom: 0; }
-    footer { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 14px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 48px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+    /* top bar */
+    .bar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+    .mark { font: 900 26px/1 var(--display); letter-spacing: .02em; text-transform: lowercase; text-decoration: none; }
+    .bar nav { display: flex; align-items: center; gap: 26px; font-weight: 500; font-size: 15px; }
+    .bar nav a { text-decoration: none; color: var(--ink-2); }
+    .bar nav a:hover { color: var(--ink); }
+    .btn { display: inline-block; background: var(--accent); color: #000 !important; font-weight: 700; padding: 12px 20px; text-decoration: none; border: 0; }
+    .btn:hover { background: var(--ink); }
+    .btn.ghost { background: transparent; color: var(--ink) !important; box-shadow: inset 0 0 0 1px var(--ink); }
+    .btn.ghost:hover { background: var(--ink); color: #000 !important; }
+
+    /* hero */
+    .hero { position: relative; padding: 56px 0 40px; overflow: hidden; }
+    .hero svg { position: absolute; right: -30px; top: 150px; width: min(46%, 520px); height: auto; opacity: .45; z-index: 0; pointer-events: none; }
+    .hero h1 { position: relative; z-index: 1; font: 900 clamp(64px, 13vw, 152px)/.86 var(--display); text-transform: uppercase; margin: 0 0 34px; letter-spacing: .005em; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .kicker { position: relative; font: 700 clamp(20px, 3vw, 28px)/1.1 var(--display); text-transform: uppercase; letter-spacing: .03em; margin: 0 0 10px; }
+    .kicker span { color: var(--accent); margin-left: 12px; }
+    .hero .lede { position: relative; max-width: 560px; color: var(--ink-2); margin: 0 0 28px; }
+    .hero .actions { position: relative; display: flex; flex-wrap: wrap; gap: 4px; }
+    .facts { border-top: 1px solid var(--line); margin-top: 48px; padding: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 14px; color: var(--muted); }
+    .facts b { color: var(--accent); font-weight: 700; }
+
+    /* sections */
+    section.s { border-top: 1px solid var(--line); padding: 64px 0 72px; }
+    .s-head { display: flex; align-items: baseline; gap: 18px; margin: 0 0 36px; }
+    .s-head .n { font: 700 18px var(--display); color: var(--accent); letter-spacing: .08em; }
+    .s-head h2 { font: 900 clamp(44px, 8vw, 84px)/.9 var(--display); text-transform: uppercase; margin: 0; }
+    .row { display: grid; grid-template-columns: 170px 1fr; gap: 8px 32px; padding: 24px 0; border-top: 1px solid var(--line); }
+    .row .k { color: var(--muted); font-size: 15px; padding-top: 6px; }
+    .row h3 { font: 700 clamp(26px, 3.4vw, 36px)/1.05 var(--display); text-transform: uppercase; letter-spacing: .02em; margin: 0 0 8px; }
+    .row h3 a { text-decoration: none; }
+    .row h3 a::after { content: " \2197"; color: var(--accent); }
+    .row h3 a:hover { color: var(--accent); }
+    .row p { margin: 0 0 8px; color: var(--ink-2); max-width: 660px; }
+    .row p:last-child { margin-bottom: 0; }
+    .row p a { text-decoration-color: var(--muted); text-underline-offset: 3px; }
+    .row p a:hover { color: var(--accent); }
+    .lead { font-size: clamp(20px, 2.6vw, 26px); line-height: 1.4; color: var(--ink); max-width: 800px; margin: 0 0 18px; }
+    .about p:not(.lead) { color: var(--ink-2); max-width: 680px; }
+    ul.refs { list-style: none; padding: 0; margin: 0; }
+    ul.refs li { padding: 14px 0; border-top: 1px solid var(--line); color: var(--ink-2); max-width: 760px; }
+    ul.refs a { text-underline-offset: 3px; }
+    ul.refs a:hover { color: var(--accent); }
+    .soon { font: 700 clamp(28px, 4vw, 44px)/1 var(--display); text-transform: uppercase; color: var(--ink-2); margin: 0; }
+
+    footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    footer a { text-underline-offset: 3px; }
+
+
+    /* motion */
+    .progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; z-index: 50; }
+    .top { position: sticky; top: 0; z-index: 40; transition: background .3s, box-shadow .3s; }
+    .top.stuck { background: rgba(0,0,0,.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--line); }
+    .top .wrap { }
+    .bar nav a.on:not(.btn) { color: var(--ink); box-shadow: 0 2px 0 var(--accent); padding-bottom: 4px; }
+    .js .rv { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+    .js .rv.in { opacity: 1; transform: none; }
+    .js .s-head h2 { display: inline-block; clip-path: inset(0 0 100% 0); transform: translateY(40%); transition: clip-path .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+    .js .s-head.in h2 { clip-path: inset(-10% 0 -10% 0); transform: none; }
+    .js .hero h1 .l { display: block; overflow: hidden; }
+    .js .hero h1 .l > span { display: inline-block; transform: translateY(105%); animation: rise 1s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d, 0s); }
+    @keyframes rise { to { transform: none; } }
+    #traces { will-change: transform; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .rv, .js .s-head h2 { opacity: 1; transform: none; clip-path: none; transition: none; }
+      .js .hero h1 .l > span { transform: none; animation: none; }
+      .progress { display: none; }
+    }
+
+    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 760px) {
+      .bar nav a:not(.btn) { display: none; }
+      .hero svg { width: 90%; right: -20%; top: 90px; opacity: .35; }
+      .row { grid-template-columns: 1fr; }
+      .row .k { padding-top: 0; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Rod Malehmir, PhD</h1>
-      <p class="role">Chief Technology Officer, Michael Baker International. Vancouver, BC.</p>
-      <nav aria-label="Sections and profiles">
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="top" id="top-bar"><div class="wrap">
+    <header class="bar">
+      <a class="mark" href="#top">rod malehmir</a>
+      <nav aria-label="Primary">
         <a href="#work">Work</a>
         <a href="#platforms">Platforms</a>
         <a href="#products">Products</a>
         <a href="#research">Research</a>
         <a href="#newsletter">Newsletter</a>
-        <a href="https://www.linkedin.com/in/rodmalehmir" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/roniksa" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="#contact">Contact</a>
       </nav>
     </header>
+  </div></div>
 
-    <section aria-label="About">
-      <p>I build AI platforms and products, and the teams and businesses around them. My PhD is in quantitative physics with a focus on machine learning, and I have been working hands-on with machine learning since the mid-2000s.</p>
-      <p>Today I lead technology at an engineering, infrastructure and government-technology firm. Before that I founded and grew a digital-solutions practice at Tetra Tech. I still write software, and some of it is listed below.</p>
-    </section>
+  <div class="wrap">
+    <main id="top">
+      <section class="hero" aria-label="Introduction">
+        <svg viewBox="0 0 640 520" fill="none" stroke="#eceae5" stroke-width="1.4" aria-hidden="true" id="traces"></svg>
+        <h1><span class="l" style="--d:.05s"><span>AI for the</span></span> <span class="l" style="--d:.18s"><span>physical <em>world</em></span></span></h1>
+        <p class="kicker rv" style="--d:.45s">Rod Malehmir, PhD <span>Physicist. Builder.</span></p>
+        <p class="lede rv" style="--d:.55s">I turn machine learning into platforms and products for buildings, railways, roads and the ground beneath them. Chief Technology Officer at Michael Baker International. Vancouver, BC.</p>
+        <div class="actions rv" style="--d:.65s">
+          <a class="btn" href="#products">Products</a>
+          <a class="btn ghost" href="#research">Research</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+        <div class="facts rv" style="--d:.75s" aria-label="Selected facts">
+          <span><b>PhD</b> in quantitative physics</span>
+          <span><b><span data-count="45">45</span>+</b> AI models shipped</span>
+          <span><b><span data-count="100000">100,000</span>+ km</b> of infrastructure processed a year</span>
+          <span><b><span data-count="15">15</span>+</b> papers and proceedings</span>
+        </div>
+      </section>
 
-    <section aria-labelledby="work">
-      <h2 id="work">Work</h2>
-      <div class="item">
-        <div class="top"><h3>Michael Baker International</h3><span class="when">2025 – present</span></div>
-        <p>Executive Vice President and Chief Technology Officer. Member of the executive committee, leading the organization across AI and machine learning, digital twin, product, data, cloud and information security. (<a href="https://mbakerintl.com/news-insights/news-release/michael-baker-international-accelerates-tech-focused-evolution-names-rod-malehmir-ph-d-executive-vice-president-and-chief-technology-officer/" target="_blank" rel="noopener">Announcement</a>)</p>
-      </div>
-      <div class="item">
-        <div class="top"><h3>Tetra Tech</h3><span class="when">2017 – 2025</span></div>
-        <p>Senior Vice President, AI and Digital Solutions. Founded the practice and grew it into a team of engineers, data scientists and product managers. Delivered satellite-radar water-hazard detection for a Class 1 railway, landslide prediction for Auckland Transport, LiDAR change detection for pipelines, and asset extraction for transportation agencies.</p>
-      </div>
-      <div class="item">
-        <div class="top"><h3>University of Alberta</h3><span class="when">2012 – 2017</span></div>
-        <p>Research Scientist. Quantitative physics, machine learning and signal processing.</p>
-      </div>
-    </section>
+      <section class="s about" aria-label="About">
+        <p class="lead rv">I trained as a physicist, have worked hands-on with machine learning since the mid-2000s, and have spent the years since turning it into things people use.</p>
+        <p>At Tetra Tech I founded and grew a digital-solutions practice around AI products for infrastructure. Today I lead technology at Michael Baker International: an open digital-twin platform and a governed enterprise AI platform. On my own time I still write software, and some of it is below.</p>
+      </section>
 
-    <section aria-labelledby="platforms">
-      <h2 id="platforms">Platforms</h2>
-      <div class="item">
-        <h3>Digital-twin platform</h3>
-        <p>Michael Baker International. An open, vendor-agnostic geospatial platform that brings together LiDAR, 360° imagery, BIM and IoT data with 3D visualization and computer vision.</p>
-      </div>
-      <div class="item">
-        <h3>Enterprise AI platform</h3>
-        <p>Michael Baker International. A governed, multi-model platform with a no-code agent builder, used by about a quarter of the firm.</p>
-      </div>
-      <div class="item">
-        <h3>FusionMap®</h3>
-        <p>Tetra Tech. A family of 45+ AI models for infrastructure, serving 300+ clients and processing 100,000+ km of infrastructure a year. Includes the Façade™ and Airfield™ defect-detection products for buildings, bridges, dams and runways.</p>
-      </div>
-    </section>
+      <section class="s" id="work" aria-labelledby="h-work">
+        <div class="s-head"><span class="n">01</span><h2 id="h-work">Work</h2></div>
+        <div class="row rv">
+          <div class="k">2025 – present</div>
+          <div>
+            <h3>Michael Baker International</h3>
+            <p>Executive Vice President and Chief Technology Officer. Member of the executive committee, leading technology across AI and machine learning, digital twin, product, data, cloud and information security. <a href="https://mbakerintl.com/news-insights/news-release/michael-baker-international-accelerates-tech-focused-evolution-names-rod-malehmir-ph-d-executive-vice-president-and-chief-technology-officer/" target="_blank" rel="noopener">Announcement</a></p>
+          </div>
+        </div>
+        <div class="row rv">
+          <div class="k">2017 – 2025</div>
+          <div>
+            <h3>Tetra Tech</h3>
+            <p>Senior Vice President, AI and Digital Solutions. Founded the practice. Delivered satellite-radar water-hazard detection for a Class 1 railway, landslide prediction for Auckland Transport, LiDAR change detection for pipelines, and asset extraction for transportation agencies.</p>
+          </div>
+        </div>
+        <div class="row rv">
+          <div class="k">2012 – 2017</div>
+          <div>
+            <h3>University of Alberta</h3>
+            <p>Research Scientist. Quantitative physics, machine learning and signal processing.</p>
+          </div>
+        </div>
+      </section>
 
-    <section aria-labelledby="products">
-      <h2 id="products">Products and open source</h2>
-      <div class="item">
-        <h3><a href="https://getstealther.com" target="_blank" rel="noopener">Stealther</a></h3>
-        <p>A radar and record of nearby Bluetooth devices, with tracker alerts. Everything stays on your device. The Mac version also covers Wi-Fi and is <a href="https://github.com/roniksa/stealther-mac" target="_blank" rel="noopener">open source</a>; the iPhone app is coming soon.</p>
-      </div>
-      <div class="item">
-        <h3>Murmur</h3>
-        <p>A private meeting notepad for macOS. Transcription and note-writing run entirely on the Mac, with no bots, cloud or account.</p>
-      </div>
-      <div class="item">
-        <h3><a href="https://roniksa.github.io/ladder-plc/">ladder-plc</a></h3>
-        <p>Build and simulate PLC ladder logic in the browser, or from a chat interface over MCP, and export PLCopen XML. <a href="https://github.com/roniksa/ladder-plc" target="_blank" rel="noopener">Code</a>.</p>
-      </div>
-      <div class="item">
-        <h3><a href="https://roniksa.github.io/ARTC/">ARTc</a></h3>
-        <p>Seismic reflection and transmission calculator for anisotropic media, from my PhD research, now a browser app. <a href="https://github.com/roniksa/ARTC" target="_blank" rel="noopener">Code</a>.</p>
-      </div>
-    </section>
+      <section class="s" id="platforms" aria-labelledby="h-plat">
+        <div class="s-head"><span class="n">02</span><h2 id="h-plat">Platforms</h2></div>
+        <div class="row rv">
+          <div class="k">Michael Baker</div>
+          <div>
+            <h3>Digital-twin platform</h3>
+            <p>An open, vendor-agnostic geospatial platform that brings LiDAR, 360° imagery, BIM and IoT data together with 3D visualization and computer vision.</p>
+          </div>
+        </div>
+        <div class="row rv">
+          <div class="k">Michael Baker</div>
+          <div>
+            <h3>Enterprise AI platform</h3>
+            <p>A governed, multi-model platform with a no-code agent builder, used by about a quarter of the firm.</p>
+          </div>
+        </div>
+        <div class="row rv">
+          <div class="k">Tetra Tech</div>
+          <div>
+            <h3>FusionMap®</h3>
+            <p>A family of 45+ AI models for infrastructure, serving 300+ clients. It includes the Façade™ and Airfield™ defect-detection products for buildings, bridges, dams and runways.</p>
+          </div>
+        </div>
+      </section>
 
-    <section aria-labelledby="research">
-      <h2 id="research">Research</h2>
-      <p>15+ peer-reviewed papers and conference proceedings. A selection:</p>
-      <ul>
-        <li>Malehmir, R., &amp; Kozun, R. (2025). Water hazard assessment using AI and synthetic aperture radar. <em>AREMA</em>.</li>
-        <li>Kozun, R., &amp; Malehmir, R. (2025). Water hazard assessments and flood detection. <em>Canadian Geotechnical Society Conference</em>, Edmonton.</li>
-        <li>Markovic, M., &amp; Malehmir, R. (2023). Diffraction denoising using self-supervised learning. <em>Geophysical Prospecting</em>.</li>
-        <li>Malehmir, R., &amp; Firbank, F. (2022). Making a digital twin of roadway assets with machine learning. <em>TAC Conference</em>, Edmonton.</li>
-        <li>Malehmir, R., &amp; Schmitt, D. R. (2016). <a href="https://doi.org/10.1016/j.cageo.2016.05.008" target="_blank" rel="noopener">ARTc: Anisotropic reflectivity and transmissivity calculator</a>. <em>Computers &amp; Geosciences</em>, 93, 114–126.</li>
-      </ul>
-    </section>
+      <section class="s" id="products" aria-labelledby="h-prod">
+        <div class="s-head"><span class="n">03</span><h2 id="h-prod">Products</h2></div>
+        <div class="row rv">
+          <div class="k">iPhone · Mac</div>
+          <div>
+            <h3><a href="https://getstealther.com" target="_blank" rel="noopener">Stealther</a></h3>
+            <p>A radar and record of nearby Bluetooth devices, with tracker alerts. Everything stays on your device. The Mac version also covers Wi-Fi and is <a href="https://github.com/roniksa/stealther-mac" target="_blank" rel="noopener">open source</a>. The iPhone app is coming soon.</p>
+          </div>
+        </div>
+        <div class="row rv">
+          <div class="k">macOS</div>
+          <div>
+            <h3>Murmur</h3>
+            <p>A private meeting notepad. Transcription and note-writing run entirely on the Mac, with no bots, cloud or account.</p>
+          </div>
+        </div>
+        <div class="row rv">
+          <div class="k">Open source</div>
+          <div>
+            <h3><a href="https://roniksa.github.io/ladder-plc/">ladder-plc</a></h3>
+            <p>Build and simulate PLC ladder logic in the browser, or from a chat interface over MCP, and export PLCopen XML. <a href="https://github.com/roniksa/ladder-plc" target="_blank" rel="noopener">Code</a></p>
+          </div>
+        </div>
+        <div class="row rv">
+          <div class="k">Open source</div>
+          <div>
+            <h3><a href="https://roniksa.github.io/ARTC/">ARTc</a></h3>
+            <p>Seismic reflection and transmission calculator for anisotropic media, from my PhD research, now a browser app. <a href="https://github.com/roniksa/ARTC" target="_blank" rel="noopener">Code</a></p>
+          </div>
+        </div>
+      </section>
 
-    <section aria-labelledby="background">
-      <h2 id="background">Education and recognition</h2>
-      <ul>
-        <li>PhD, Quantitative Physics (AI and machine-learning focus), University of Alberta. MSc and BSc, Civil Engineering.</li>
-        <li>ACEC-BC Award of Excellence (2025) and Award of Merit (2018).</li>
-        <li>Tetra Tech innovation and technical-achievement awards (2018–2024).</li>
-        <li>Dr. Roy Hibbs Award, University of Alberta (2015).</li>
-      </ul>
-    </section>
+      <section class="s" id="research" aria-labelledby="h-res">
+        <div class="s-head"><span class="n">04</span><h2 id="h-res">Research</h2></div>
+        <ul class="refs">
+          <li class="rv">Malehmir, R., &amp; Kozun, R. (2025). Water hazard assessment using AI and synthetic aperture radar. <em>AREMA</em>.</li>
+          <li class="rv">Kozun, R., &amp; Malehmir, R. (2025). Water hazard assessments and flood detection. <em>Canadian Geotechnical Society Conference</em>, Edmonton.</li>
+          <li class="rv">Markovic, M., &amp; Malehmir, R. (2023). Diffraction denoising using self-supervised learning. <em>Geophysical Prospecting</em>.</li>
+          <li class="rv">Malehmir, R., &amp; Firbank, F. (2022). Making a digital twin of roadway assets with machine learning. <em>TAC Conference</em>, Edmonton.</li>
+          <li class="rv">Malehmir, R., &amp; Schmitt, D. R. (2016). <a href="https://doi.org/10.1016/j.cageo.2016.05.008" target="_blank" rel="noopener">ARTc: Anisotropic reflectivity and transmissivity calculator</a>. <em>Computers &amp; Geosciences</em>, 93, 114–126.</li>
+        </ul>
+        <div class="row rv" style="margin-top:36px">
+          <div class="k">Education</div>
+          <div><p>PhD, Quantitative Physics (AI and machine-learning focus), University of Alberta. MSc and BSc, Civil Engineering.</p></div>
+        </div>
+        <div class="row rv">
+          <div class="k">Recognition</div>
+          <div><p>ACEC-BC Award of Excellence (2025) and Award of Merit (2018). Tetra Tech innovation and technical-achievement awards (2018–2024). Dr. Roy Hibbs Award, University of Alberta (2015).</p></div>
+        </div>
+      </section>
 
-    <section aria-labelledby="newsletter">
-      <h2 id="newsletter">Newsletter</h2>
-      <p>Coming soon.</p>
-    </section>
+      <section class="s" id="newsletter" aria-labelledby="h-news">
+        <div class="s-head"><span class="n">05</span><h2 id="h-news">Newsletter</h2></div>
+        <p class="soon rv">Coming soon.</p>
+      </section>
 
-    <section aria-labelledby="contact">
-      <h2 id="contact">Contact</h2>
-      <p>I'm glad to hear from research labs, recruiters, investors and prospective co-founders. The best way to reach me is <a href="https://www.linkedin.com/in/rodmalehmir" target="_blank" rel="noopener">LinkedIn</a>.</p>
-    </section>
+      <section class="s" id="contact" aria-labelledby="h-contact">
+        <div class="s-head"><span class="n">06</span><h2 id="h-contact">Contact</h2></div>
+        <p class="lead rv">I'm glad to hear from research labs, recruiters, investors and prospective co-founders.</p>
+        <p><a class="btn" href="https://www.linkedin.com/in/rodmalehmir" target="_blank" rel="noopener">LinkedIn</a> <a class="btn ghost" href="https://github.com/roniksa" target="_blank" rel="noopener">GitHub</a></p>
+      </section>
+    </main>
 
-    <footer>© 2026 Rod Malehmir</footer>
-  </main>
+    <footer>
+      <span>© 2026 Rod Malehmir</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </div>
+
+  <script>
+    // Decorative seismic-trace motif: deterministic, no data, no network.
+    (function () {
+      var svg = document.getElementById('traces');
+      if (!svg) return;
+      var NS = 'http://www.w3.org/2000/svg', n = 22, w = 640, top = 30, gap = 21, out = '';
+      function wavelet(x, c, f, a) { var t = (x - c) / f; return a * Math.cos(6 * t) * Math.exp(-t * t); }
+      for (var i = 0; i < n; i++) {
+        var y0 = top + i * gap, pts = [];
+        var c1 = 160 + i * 14, c2 = 330 + Math.sin(i * .5) * 40 + i * 6, c3 = 500 - i * 5;
+        for (var x = 0; x <= w; x += 4) {
+          var y = y0 + wavelet(x, c1, 34, 12) + wavelet(x, c2, 26, 9 + (i % 3)) + wavelet(x, c3, 22, 6) + Math.sin(x * .09 + i) * .8;
+          pts.push(x + ',' + y.toFixed(1));
+        }
+        var hl = i === 11;
+        out += '<polyline points="' + pts.join(' ') + '"' + (hl ? ' stroke="#ffb400" stroke-width="2"' : ' opacity="' + (0.25 + 0.5 * (1 - Math.abs(i - 11) / 11)).toFixed(2) + '"') + '/>';
+      }
+      svg.innerHTML = out;
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var bar = document.getElementById('progress'), top = document.getElementById('top-bar');
+      var links = [].slice.call(document.querySelectorAll('.bar nav a[href^="#"]:not(.btn)'));
+      var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+
+      // stagger siblings, then reveal on entry
+      document.querySelectorAll('.rv:not([style*="--d"])').forEach(function (el) {
+        var sibs = [].slice.call(el.parentNode.children).filter(function (c) { return c.classList.contains('rv'); });
+        el.style.setProperty('--d', (Math.min(sibs.indexOf(el), 5) * 0.07).toFixed(2) + 's');
+      });
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in'); io.unobserve(e.target);
+          var c = e.target.querySelectorAll ? e.target.querySelectorAll('[data-count]') : [];
+          c.forEach(countUp);
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+      document.querySelectorAll('.rv, .s-head').forEach(function (el) { io.observe(el); });
+
+      function countUp(el) {
+        if (reduce) return;
+        var to = +el.getAttribute('data-count'), t0 = null, dur = 1400;
+        function f(t) { if (!t0) t0 = t; var k = Math.min((t - t0) / dur, 1), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+          el.textContent = v.toLocaleString('en-US'); if (k < 1) requestAnimationFrame(f); }
+        el.textContent = '0'; requestAnimationFrame(f);
+      }
+
+      // scroll-linked: progress bar, sticky header, active nav, travelling seismic traces
+      var svg = document.getElementById('traces'), lines = svg ? [].slice.call(svg.querySelectorAll('polyline')) : [];
+      var W = 640, N = lines.length, GAP = 21, TOP = 30;
+      function wavelet(x, c, f, a) { var t = (x - c) / f; return a * Math.cos(6 * t) * Math.exp(-t * t); }
+      function draw(shift) {
+        for (var i = 0; i < N; i++) {
+          var y0 = TOP + i * GAP, pts = '';
+          var c1 = 160 + i * 14 + shift, c2 = 330 + Math.sin(i * .5) * 40 + i * 6 - shift * .6, c3 = 500 - i * 5 + shift * .35;
+          for (var x = 0; x <= W; x += 4) {
+            var y = y0 + wavelet(x, c1, 34, 12) + wavelet(x, c2, 26, 9 + (i % 3)) + wavelet(x, c3, 22, 6) + Math.sin(x * .09 + i) * .8;
+            pts += x + ',' + y.toFixed(1) + ' ';
+          }
+          lines[i].setAttribute('points', pts);
+        }
+      }
+      var ticking = false;
+      function frame() {
+        ticking = false;
+        var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
+        top.classList.toggle('stuck', y > 20);
+        var cur = -1; secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+        links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+        if (svg && !reduce) { draw(y * 0.35); svg.style.transform = 'translateY(' + (y * 0.12).toFixed(1) + 'px)'; }
+      }
+      addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+      addEventListener('resize', frame);
+      frame();
+    })();
+  </script>
 </body>
 </html>
