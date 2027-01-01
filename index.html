@@ -104,6 +104,11 @@
     .cols .row:nth-child(n+4) { grid-column: span 3; }
     .cols .row:not(:nth-child(1), :nth-child(4))::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; width: 1px; background: var(--line); }
     .cols .row:nth-child(4)::after { content: ""; position: absolute; top: 0; left: 0; width: calc(200% + 48px); height: 1px; background: var(--line); }
+    .cols.two .row:nth-child(n) { grid-column: span 3; }
+    .cols.two .row:nth-child(3)::before { display: none; }
+    .cols.two .row:nth-child(4)::before { content: ""; position: absolute; top: 0; bottom: 0; left: -24px; width: 1px; background: var(--line); }
+    .cols.two .row:nth-child(4)::after { display: none; }
+    .cols.two .row:nth-child(3)::after { content: ""; position: absolute; top: 0; left: 0; width: calc(200% + 48px); height: 1px; background: var(--line); }
     .cols .row .k { padding: 0 0 8px; }
     .cols .thumb { order: -1; margin: 0 0 22px; }
     .lead { font-size: clamp(20px, 2.6vw, 26px); line-height: 1.4; color: var(--ink); max-width: 800px; margin: 0 0 18px; }
@@ -149,8 +154,8 @@
       .row:has(.thumb) { grid-template-columns: 1fr; }
       .thumb { max-width: 420px; margin-top: 8px; }
       .cols { grid-template-columns: 1fr; border-top: 0; }
-      .cols .row, .cols .row:has(.thumb), .cols .row:nth-child(n) { grid-column: auto; padding: 24px 0; border-top: 1px solid var(--line); }
-      .cols .row:nth-child(n)::before, .cols .row:nth-child(n)::after { display: none; }
+      .cols .row, .cols .row:has(.thumb), .cols .row:nth-child(n), .cols.two .row:nth-child(n) { grid-column: auto; padding: 24px 0; border-top: 1px solid var(--line); }
+      .cols .row:nth-child(n)::before, .cols .row:nth-child(n)::after, .cols.two .row:nth-child(n)::before, .cols.two .row:nth-child(n)::after { display: none; }
     }
   </style>
 </head>
@@ -337,37 +342,39 @@
 
       <section class="s" id="open" aria-labelledby="h-open">
         <div class="s-head"><span class="n">04</span><h2 id="h-open">Open projects</h2></div>
-        <div class="row rv">
-          <div class="k">TypeScript · MIT</div>
-          <div>
-            <h3><a href="https://roniksa.github.io/ladder-plc/">ladder-plc</a></h3>
-            <p>Build and simulate PLC ladder logic in the browser, or from a chat interface over MCP, and export PLCopen XML. <a href="https://github.com/roniksa/ladder-plc" target="_blank" rel="noopener">Code</a></p>
+        <div class="cols two">
+          <div class="row rv">
+            <div class="k">TypeScript · MIT</div>
+            <div>
+              <h3><a href="https://roniksa.github.io/ladder-plc/">ladder-plc</a></h3>
+              <p>Build and simulate PLC ladder logic in the browser, or from a chat interface over MCP, and export PLCopen XML. <a href="https://github.com/roniksa/ladder-plc" target="_blank" rel="noopener">Code</a></p>
+            </div>
+            <a class="thumb shot" href="https://roniksa.github.io/ladder-plc/" aria-label="Open ladder-plc"><span class="pic"><img src="/images/ladder-plc.jpg" width="640" height="360" alt="" loading="lazy" /></span><span class="cap">Open the app</span></a>
           </div>
-          <a class="thumb shot" href="https://roniksa.github.io/ladder-plc/" aria-label="Open ladder-plc"><span class="pic"><img src="/images/ladder-plc.jpg" width="640" height="360" alt="" loading="lazy" /></span><span class="cap">Open the app</span></a>
-        </div>
-        <div class="row rv">
-          <div class="k">Browser · Apache 2.0</div>
-          <div>
-            <h3><a href="https://roniksa.github.io/ARTC/">ARTc</a></h3>
-            <p>Seismic reflection and transmission calculator for anisotropic media, from my PhD research, now a single page that also runs offline. <a href="https://github.com/roniksa/ARTC" target="_blank" rel="noopener">Code</a></p>
+          <div class="row rv">
+            <div class="k">Browser · Apache 2.0</div>
+            <div>
+              <h3><a href="https://roniksa.github.io/ARTC/">ARTc</a></h3>
+              <p>Seismic reflection and transmission calculator for anisotropic media, from my PhD research, now a single page that also runs offline. <a href="https://github.com/roniksa/ARTC" target="_blank" rel="noopener">Code</a></p>
+            </div>
+            <a class="thumb shot" href="https://roniksa.github.io/ARTC/" aria-label="Open ARTc"><span class="pic"><img src="/images/artc.jpg" width="640" height="360" alt="" loading="lazy" /></span><span class="cap">Open the app</span></a>
           </div>
-          <a class="thumb shot" href="https://roniksa.github.io/ARTC/" aria-label="Open ARTc"><span class="pic"><img src="/images/artc.jpg" width="640" height="360" alt="" loading="lazy" /></span><span class="cap">Open the app</span></a>
-        </div>
-        <div class="row rv">
-          <div class="k">JavaScript · MIT</div>
-          <div>
-            <h3><a href="https://github.com/roniksa/stealther-mac" target="_blank" rel="noopener">Stealther for Mac</a></h3>
-            <p>A local radar and record of nearby Wi-Fi and Bluetooth devices, with tracker alerts.</p>
+          <div class="row rv">
+            <div class="k">JavaScript · MIT</div>
+            <div>
+              <h3><a href="https://github.com/roniksa/stealther-mac" target="_blank" rel="noopener">Stealther for Mac</a></h3>
+              <p>A local radar and record of nearby Wi-Fi and Bluetooth devices, with tracker alerts.</p>
+            </div>
+            <a class="thumb" href="https://getstealther.com/__l5e/assets-v1/f4bbdb20-77f6-4e00-9a0c-853c68940f4d/stealther-mac-promo.mp4" target="_blank" rel="noopener" aria-label="Watch the Stealther for Mac video"><span class="pic"><img src="/videos/stealther-mac.jpg" width="640" height="360" alt="" loading="lazy" /></span><span class="cap">Watch · 0:30</span></a>
           </div>
-          <a class="thumb" href="https://getstealther.com/__l5e/assets-v1/f4bbdb20-77f6-4e00-9a0c-853c68940f4d/stealther-mac-promo.mp4" target="_blank" rel="noopener" aria-label="Watch the Stealther for Mac video"><span class="pic"><img src="/videos/stealther-mac.jpg" width="640" height="360" alt="" loading="lazy" /></span><span class="cap">Watch · 0:30</span></a>
-        </div>
-        <div class="row rv">
-          <div class="k">Concept</div>
-          <div>
-            <h3>SkyTrain Digital Twin</h3>
-            <p>Metro Vancouver's trains, buses and stations on one map, with trip planning, 3D station models and a shared data model. An independent concept, not affiliated with TransLink. Bus and West Coast Express times come from TransLink's schedule; train positions and sensor readings are simulated.</p>
+          <div class="row rv">
+            <div class="k">Concept</div>
+            <div>
+              <h3>SkyTrain Digital Twin</h3>
+              <p>Metro Vancouver's trains, buses and stations on one map, with trip planning, 3D station models and a shared data model. An independent concept, not affiliated with TransLink. Bus and West Coast Express times come from TransLink's schedule; train positions and sensor readings are simulated.</p>
+            </div>
+            <a class="thumb" href="/videos/skytrain-digital-twin.mp4" target="_blank" rel="noopener" aria-label="Watch the SkyTrain Digital Twin video"><span class="pic"><img src="/videos/skytrain-digital-twin.jpg" width="640" height="360" alt="" loading="lazy" /></span><span class="cap">Watch · 1:44</span></a>
           </div>
-          <a class="thumb" href="/videos/skytrain-digital-twin.mp4" target="_blank" rel="noopener" aria-label="Watch the SkyTrain Digital Twin video"><span class="pic"><img src="/videos/skytrain-digital-twin.jpg" width="640" height="360" alt="" loading="lazy" /></span><span class="cap">Watch · 1:44</span></a>
         </div>
       </section>
 
